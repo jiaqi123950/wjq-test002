@@ -1,0 +1,49 @@
+@import url("https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import '@lark-apaas/client-toolkit/lib/index.css';
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+
+@config "../../tailwind.config.ts";
+
+.tnum { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+.font-display { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; }
+.lucide { stroke-width: 2px; }
+
+.task-card {
+  position: relative;
+  transition: all 0.2s cubic-bezier(.2,.7,.2,1);
+}
+.task-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px hsl(0 0% 0% / 0.08);
+}
+.task-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 10px 0 0 10px;
+}
+.task-card.priority-high::before { background-color: var(--status-high); }
+.task-card.priority-medium::before { background-color: var(--status-medium); }
+.task-card.priority-low::before { background-color: var(--status-low); }
+
+.task-title-completed {
+  text-decoration: line-through;
+  color: var(--muted-foreground);
+  transition: all 0.2s ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.35s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .task-card:hover { transform: none; }
+}
